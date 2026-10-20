@@ -1,12 +1,23 @@
+using System;
 using System.Collections.Generic;
 
-public interface IJukeboxManager
+namespace AudioManagement
 {
-    List<IMusicGenre> AllGenres { get; }
+    public interface IJukeboxManager
+    {
+        IReadOnlyList<IMusicGenre> AllGenres { get; }
 
-    void AddGenreToQueue(IMusicGenre genre);
-    void PlayNextSong();
-    void TogglePause();
-    void ToggleSongLoop();
-    void ShuffleGenreQueue();
+        ISong CurrentSong { get; }
+        bool IsPaused { get; }
+        bool IsLooping { get; }
+
+        event Action<ISong> SongChanged;
+
+        void PlayGenre(IMusicGenre genre);
+        void AddGenreToQueue(IMusicGenre genre);
+        void PlayNextSong();
+        void TogglePause();
+        void SetLooping(bool looping);
+        void ShuffleGenreQueue();
+    }
 }

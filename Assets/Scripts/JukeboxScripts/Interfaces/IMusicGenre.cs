@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 
-public interface IMusicGenre
+namespace AudioManagement
 {
-    string Name { get; }
-    List<ISong> Songs { get; }
+    public interface IMusicGenre
+    {
+        string Name { get; }
+        IEnumerable<ISong> Songs { get; }
+    }
 }

@@ -1,28 +1,30 @@
+
 using UnityEngine;
 
-[System.Serializable]
-public class Song : ISong
+namespace AudioManagement
 {
-    public int Id;
-    [SerializeField] private AudioClip audioClip; // Use serialized field for easier reference in Unity Inspector
-
-    public string GenreName { get; set; }
-    public bool IsLooped { get; set; } = false;
-    public string UnlockRequirement { get; set; } = "";
-
-    int ISong.Id => Id;
-    AudioClip ISong.AudioClip => audioClip;
-    string ISong.GenreName => GenreName;
-    bool ISong.IsLooped
+    /// <summary>
+    /// Stores information about an individual song.
+    /// </summary>
+    [System.Serializable]
+    public class Song : ISong
     {
-        get => IsLooped;
-        set => IsLooped = value;
-    }
-    string ISong.UnlockRequirement => UnlockRequirement;
+        [SerializeField] private AudioClip audioClip;
+        //[SerializeField] private string unlockRequirement;
 
-    // Optional: Method to assign AudioClip from Unity Editor
-    public void AssignAudioClip(AudioClip clip)
-    {
-        audioClip = clip;
+        public int Id { get; private set; }
+        public AudioClip AudioClip => audioClip;
+        public string GenreName { get; private set; }
+        //public string UnlockRequirement => unlockRequirement;
+
+        /// <summary>
+        /// Assigns the song's ID and genre automatically.
+        /// Called by MusicGenre when accessing its songs.
+        /// </summary>
+        internal void SetSongInfo(int id, string genreName)
+        {
+            Id = id;
+            GenreName = genreName;
+        }
     }
 }

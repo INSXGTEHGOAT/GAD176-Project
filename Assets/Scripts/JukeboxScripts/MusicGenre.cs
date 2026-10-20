@@ -1,16 +1,38 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public class MusicGenre
+namespace AudioManagement
 {
-    public string Name;
-    [SerializeField] private List<Song> songs = new List<Song>();
-
-    public List<ISong> Songs => songs; // Use the interface type
-
-    public void AddSong(Song song)
+    /// <summary>
+    /// Stores a genre and its collection of songs.
+    /// </summary>
+    [System.Serializable]
+    public class MusicGenre : IMusicGenre
     {
-        songs.Add(song);
+        [SerializeField] private string genreName;
+
+        [SerializeField]
+        private List<Song> songs = new List<Song>();
+
+        public string Name => genreName;
+
+        public IEnumerable<ISong> Songs
+        {
+            get
+            {
+                for (int i = 0; i < songs.Count; i++)
+                {
+                    Song song = songs[i];
+
+                    if (song == null)
+                        continue;
+
+                    song.SetSongInfo(i + 1, genreName);
+
+                    yield return song;
+                }
+            }
+        }
     }
 }

@@ -1,29 +1,45 @@
 using UnityEngine;
 using UnityEngine.UI;
+using AudioManagement;
 
 public class AudioSettings : MonoBehaviour, IAudioSettings
 {
-    [SerializeField]
-    private Slider volumeSlider;
+    private const string VolumeKey = "Volume";
 
-    [SerializeField]
-    private AudioSource audioSource;
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private AudioSource audioSource;
 
-    public Slider VolumeSlider => volumeSlider;
-    public AudioSource AudioSource => audioSource;
+    public float Volume => audioSource.volume;
 
-    public void Start()
+    private void Awake()
     {
-        float initialVolume = PlayerPrefs.GetFloat("Volume", 1);
-        volumeSlider.value = initialVolume;
-        UpdateVolume(initialVolume); // Call with an argument
-        volumeSlider.onValueChanged.AddListener(UpdateVolume);
+        if (audioSource == null)
+        {
+            Debug.LogError("Assign an AudioSource.");
+            enabled = false;
+            return;
+        }
+
+        float savedVolume = PlayerPrefs.GetFloat(VolumeKey, 1f);
+        SetVolume(savedVolume);
+
+        if (volumeSlider != null)
+        {
+            volumeSlider.SetValueWithoutNotify(savedVolume);
+            volumeSlider.onValueChanged.AddListener(SetVolume);
+        }
     }
 
-    public void UpdateVolume(float volumeLevel)
+    public void SetVolume(float volume)
     {
-        audioSource.volume = volumeLevel;
-        PlayerPrefs.SetFloat("Volume", volumeLevel);
-        PlayerPrefs.Save();
+        volume = Mathf.Clamp01(volume);
+        audioSource.volume = volume;
+        PlayerPrefs.SetFloat(VolumeKey, volume);
+    }
+
+    private void OnDestroy()
+    {
+        if (volumeSlider != null)
+            volumeSlider.onValueChanged.RemoveListener(SetVolume);
     }
 }

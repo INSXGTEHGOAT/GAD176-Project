@@ -10,7 +10,7 @@ public class MouseLook : MonoBehaviour
     void Start()
     {
         // Locks the cursor to the center of the screen and hides it
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     void Update()

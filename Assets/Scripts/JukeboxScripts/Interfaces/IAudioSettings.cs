@@ -1,11 +1,8 @@
-using UnityEngine;
-using UnityEngine.UI;
-
-public interface IAudioSettings
+namespace AudioManagement
 {
-    Slider VolumeSlider { get; }
-    AudioSource AudioSource { get; }
-
-    void Start();
-    void UpdateVolume(float volumeLevel);
+    public interface IAudioSettings
+    {
+        float Volume { get; }
+        void SetVolume(float volume);
+    }
 }

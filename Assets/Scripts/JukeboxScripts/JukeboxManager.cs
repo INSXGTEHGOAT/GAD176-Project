@@ -1,112 +1,288 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class JukeboxManager : MonoBehaviour, IJukeboxManager
+namespace AudioManagement
 {
-    [SerializeField]
-    private List<MusicGenre> genres = new List<MusicGenre>();
-
-    private Queue<Song> playbackQueue = new Queue<Song>();
-    private Song currentSong;
-    private bool isLooping = false;
-    private bool isPaused = false;
-
-    public List<IMusicGenre> AllGenres => genres; // Use the interface type
-
-    void Start()
+    /// <summary>
+    /// Controls the jukebox, playback queue and song playback.
+    /// </summary>
+    [RequireComponent(typeof(AudioSource))]
+    public class JukeboxManager : MonoBehaviour, IJukeboxManager
     {
-        foreach (var genre in genres)
+        public static JukeboxManager Instance { get; private set; }
+
+        [Header("Music")]
+        [SerializeField]
+        private List<MusicGenre> genres =
+            new List<MusicGenre>();
+
+        [SerializeField] private bool playOnStart;
+
+        private readonly Queue<ISong> playbackQueue =
+            new Queue<ISong>();
+
+        private AudioSource audioSource;
+        private Coroutine playbackCoroutine;
+        private ISong currentSong;
+
+        private bool isLooping = false;
+        private bool isGenreLooping = false;
+        private List<ISong> loopGenreSongs = new List<ISong>();
+
+        private bool isPaused = false;
+        
+
+        public event Action<ISong> SongChanged;
+
+        public IReadOnlyList<IMusicGenre> AllGenres
         {
-            foreach (var song in ((MusicGenre)genre).Songs)
+            get
             {
-                if (string.IsNullOrEmpty(song.UnlockRequirement) || CheckUnlockRequirement(song.UnlockRequirement))
-                {
-                    playbackQueue.Enqueue(song);
-                }
+                return genres.ConvertAll(
+                    genre => (IMusicGenre)genre
+                );
             }
         }
 
-        PlayNextSong();
-    }
+        public ISong CurrentSong => currentSong;
+        public bool IsPaused => isPaused;
+        public bool IsLooping => isLooping;
 
-    public void AddGenreToQueue(IMusicGenre genre)
-    {
-        foreach (var song in ((MusicGenre)genre).Songs)
+        private void Awake()
         {
-            if (string.IsNullOrEmpty(song.UnlockRequirement) || CheckUnlockRequirement(song.UnlockRequirement))
+            if (Instance != null && Instance != this)
             {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+
+            if (audioSource == null)
+                audioSource = GetComponent<AudioSource>();
+
+            if (audioSource == null)
+            {
+                Debug.LogError("JukeboxManager needs an AudioSource component.");
+                enabled = false;
+                return;
+            }
+
+            audioSource.loop = false;
+            audioSource.Stop();
+        }
+
+        private void Start()
+        {
+            if (!playOnStart)
+                return;
+
+            foreach (IMusicGenre genre in AllGenres)
+                AddGenreToQueue(genre);
+
+            PlayNextSong();
+        }
+
+        private void OnDestroy()
+        {
+            if (playbackCoroutine != null)
+                StopCoroutine(playbackCoroutine);
+
+            if (Instance == this)
+                Instance = null;
+        }
+
+        /// <summary>
+        /// Replaces the queue with the selected genre.
+        /// </summary>
+        public void PlayGenre(IMusicGenre genre)
+        {
+            if (genre == null)
+                return;
+
+            StopPlaybackRoutine();
+            audioSource.Stop();
+
+            playbackQueue.Clear();
+            loopGenreSongs.Clear();
+            currentSong = null;
+            isPaused = false;
+
+            foreach (ISong song in genre.Songs)
+            {
+                if (song == null || song.AudioClip == null)
+                    continue;
+
+                loopGenreSongs.Add(song);
+                playbackQueue.Enqueue(song);
+            }
+
+            PlayNextSong();
+        }
+
+        /// <summary>
+        /// Adds a genre's songs without interrupting playback.
+        /// </summary>
+        public void AddGenreToQueue(IMusicGenre genre)
+        {
+            if (genre == null)
+                return;
+
+            AddSongsFromGenre(genre);
+
+            if (currentSong == null && !isPaused)
+                PlayNextSong();
+        }
+
+        private void AddSongsFromGenre(IMusicGenre genre)
+        {
+            foreach (ISong song in genre.Songs)
+            {
+                if (song == null || song.AudioClip == null)
+                    continue;
+
+                // Unlock requirements are currently disabled.
                 playbackQueue.Enqueue(song);
             }
         }
-    }
 
-    public void PlayNextSong()
-    {
-        if (playbackQueue.Count > 0)
+        /// <summary>
+        /// Starts the next song in the queue.
+        /// </summary>
+        public void PlayNextSong()
         {
-            ISong nextSong = playbackQueue.Dequeue();
-            AudioSource audioSource = GetComponent<AudioSource>();
-            audioSource.clip = ((Song)nextSong).AudioClip;
-            audioSource.loop = nextSong.IsLooped || isLooping;
-            audioSource.Play();
+            StopPlaybackRoutine();
+
+            audioSource.Stop();
             isPaused = false;
-        }
-        else
-        {
-            Debug.LogWarning("No more songs in the queue.");
-        }
-    }
 
-    public void TogglePause()
-    {
-        AudioSource audioSource = GetComponent<AudioSource>();
-        if (audioSource.isPlaying)
-        {
-            audioSource.Pause();
-            isPaused = true;
-        }
-        else if (!isPaused)
-        {
+            if (playbackQueue.Count == 0 && isGenreLooping)
+            {
+                foreach (ISong song in loopGenreSongs)
+                    playbackQueue.Enqueue(song);
+            }
+
+            if (playbackQueue.Count == 0)
+            {
+                currentSong = null;
+                audioSource.clip = null;
+                SongChanged?.Invoke(null);
+                return;
+            }
+
+            currentSong = playbackQueue.Dequeue();
+
+            audioSource.clip = currentSong.AudioClip;
+            audioSource.loop = isLooping;
             audioSource.Play();
-            isPaused = false;
-        }
-    }
 
-    public void ToggleSongLoop()
-    {
-        isLooping = !isLooping;
-        if (currentSong != null)
+            SongChanged?.Invoke(currentSong);
+
+            if (!audioSource.loop)
+                playbackCoroutine = StartCoroutine(WaitForSongEnd());
+        }
+
+        /// <summary>
+        /// Waits until the current song finishes before advancing.
+        /// </summary>
+        private IEnumerator WaitForSongEnd()
         {
-            AudioSource audioSource = GetComponent<AudioSource>();
-            audioSource.loop = currentSong.IsLooped || isLooping;
+            yield return new WaitUntil(
+                () => !audioSource.isPlaying && !isPaused
+            );
+
+            playbackCoroutine = null;
+            PlayNextSong();
         }
-    }
 
-    public void ShuffleGenreQueue()
-    {
-        List<Song> songList = new List<Song>(playbackQueue);
-        System.Random rng = new System.Random();
-        int n = songList.Count;
-
-        while (n > 1)
+        /// <summary>
+        /// Pauses or resumes the current song.
+        /// </summary>
+        public void TogglePause()
         {
-            n--;
-            int k = rng.Next(n + 1);
-            Song value = songList[k];
-            songList[k] = songList[n];
-            songList[n] = value;
+            if (currentSong == null)
+                return;
+
+            if (isPaused)
+            {
+                audioSource.UnPause();
+                isPaused = false;
+            }
+            else if (audioSource.isPlaying)
+            {
+                audioSource.Pause();
+                isPaused = true;
+            }
         }
 
-        playbackQueue.Clear();
-        foreach (var song in songList)
+        /// <summary>
+        /// Sets global looping on or off.
+        /// </summary>
+        public void SetLooping(bool looping)
         {
-            playbackQueue.Enqueue(song);
-        }
-    }
+            if (audioSource == null)
+            {
+                Debug.LogError("AudioSource is not assigned.");
+                return;
+            }
 
-    private bool CheckUnlockRequirement(string requirement)
-    {
-        // Implement your unlock requirement logic here
-        return true; // For simplicity, assume all requirements are met
+            isLooping = looping;
+            audioSource.loop = looping;
+
+            if (looping)
+            {
+                StopPlaybackRoutine();
+            }
+            else if (currentSong != null && playbackCoroutine == null)
+            {
+                playbackCoroutine = StartCoroutine(WaitForSongEnd());
+            }
+        }
+
+        /// <summary>
+        /// Randomizes the order of queued songs.
+        /// </summary>
+        public void ShuffleGenreQueue()
+        {
+            List<ISong> songs = new List<ISong>(playbackQueue);
+
+            for (int i = songs.Count - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+
+                ISong temp = songs[i];
+                songs[i] = songs[j];
+                songs[j] = temp;
+            }
+
+            playbackQueue.Clear();
+
+            foreach (ISong song in songs)
+                playbackQueue.Enqueue(song);
+        }
+
+        private void StopPlaybackRoutine()
+        {
+            if (playbackCoroutine == null)
+                return;
+
+            StopCoroutine(playbackCoroutine);
+            playbackCoroutine = null;
+        }
+        public void SetLoopGenre(bool looping)
+        {
+            isGenreLooping = looping;
+
+            if (isGenreLooping && currentSong == null &&
+                playbackQueue.Count == 0 && loopGenreSongs.Count > 0)
+            {
+                foreach (ISong song in loopGenreSongs)
+                    playbackQueue.Enqueue(song);
+
+                PlayNextSong();
+            }
+        }
     }
 }

@@ -1,10 +1,12 @@
 using UnityEngine;
 
-public interface ISong
+namespace AudioManagement
 {
-    int Id { get; }
-    AudioClip AudioClip { get; }
-    string GenreName { get; }
-    bool IsLooped { get; set; }
-    string UnlockRequirement { get; }
+    public interface ISong
+    {
+        int Id { get; }
+        AudioClip AudioClip { get; }
+        string GenreName { get; }
+       // string UnlockRequirement { get; }
+    }
 }
