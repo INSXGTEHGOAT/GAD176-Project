@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
-using Cinemachine;
+using Unity.Cinemachine;
 
 namespace StarterAssets
 {
@@ -82,8 +82,8 @@ namespace StarterAssets
             else
             {
                 // make sure the found camera has a cinemachine brain (we only need 1)
-                if (!mainCameras[0].TryGetComponent(out CinemachineBrain cinemachineBrain))
-                    mainCameras[0].AddComponent<CinemachineBrain>();
+                if (!mainCameras[0].TryGetComponent(typeof(CinemachineBrain), out var cinemachineBrain))
+                    mainCameras[0].AddComponent(typeof(CinemachineBrain));
             }
         }
 
