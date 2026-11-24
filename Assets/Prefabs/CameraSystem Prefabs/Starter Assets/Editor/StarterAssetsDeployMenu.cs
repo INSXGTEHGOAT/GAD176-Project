@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
-using Unity.Cinemachine;
+using Cinemachine;
 
 namespace StarterAssets
 {
