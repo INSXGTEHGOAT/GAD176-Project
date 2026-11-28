@@ -3,7 +3,7 @@ using TMPro;
 
 public class Wallet : MonoBehaviour
 {
-    private int balance = 100;
+    private int balance = 3;
 
     [SerializeField] private TMP_Text totalBalance;
 
