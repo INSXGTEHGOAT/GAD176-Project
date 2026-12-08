@@ -30,14 +30,14 @@ namespace Inheritance
                 listenerCount = OnMusicStarted.GetInvocationList().Length;
             }
             Debug.Log("CameraEvents announcing: " + genreName + " | listeners: " + listenerCount);
-            if (OnMusicStarted == null)
+            if (OnMusicStarted != null)
             {
                 OnMusicStarted.Invoke(genreName);
             }
         }
         public static void AnnounceMusicStopped()
         {
-            if (OnMusicStopped == null)
+            if (OnMusicStopped != null)
             {
                 OnMusicStopped.Invoke();
             }
