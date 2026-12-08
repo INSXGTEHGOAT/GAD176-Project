@@ -26,6 +26,7 @@ namespace AudioManagement
         private AudioSource audioSource;
         private Coroutine playbackCoroutine;
         private ISong currentSong;
+        private IMusicGenre currentGenre;
 
         private bool isLooping = false;
         private bool isGenreLooping = false;
@@ -99,6 +100,7 @@ namespace AudioManagement
         /// </summary>
         public void PlayGenre(IMusicGenre genre)
         {
+            Debug.Log("PlayGenre called");
             if (genre == null)
                 return;
 
@@ -109,6 +111,7 @@ namespace AudioManagement
             loopGenreSongs.Clear();
             currentSong = null;
             isPaused = false;
+            currentGenre = genre;
 
             foreach (ISong song in genre.Songs)
             {
@@ -153,6 +156,7 @@ namespace AudioManagement
         /// </summary>
         public void PlayNextSong()
         {
+            Debug.Log("PlayNextSong called. currentGenre = " + (currentGenre != null ? currentGenre.Name : "NULL"));
             StopPlaybackRoutine();
 
             audioSource.Stop();
@@ -169,14 +173,16 @@ namespace AudioManagement
                 currentSong = null;
                 audioSource.clip = null;
                 SongChanged?.Invoke(null);
+                Inheritance.CameraEvents.AnnounceMusicStopped();
                 return;
             }
-
             currentSong = playbackQueue.Dequeue();
 
             audioSource.clip = currentSong.AudioClip;
             audioSource.loop = isLooping;
             audioSource.Play();
+            if (currentGenre != null)
+                Inheritance.CameraEvents.AnnounceMusicStarted(currentGenre.Name);
 
             SongChanged?.Invoke(currentSong);
 

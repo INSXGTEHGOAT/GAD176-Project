@@ -7,5 +7,6 @@ namespace Inheritance
     public class CameraEffect : MonoBehaviour
     {
         public virtual void Play(float intensity) { }
+        public virtual void Stop() { }
     }
 }

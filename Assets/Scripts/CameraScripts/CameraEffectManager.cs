@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Inheritance
@@ -9,17 +10,24 @@ namespace Inheritance
     public class CameraEffectManager : MonoBehaviour
     {
         [SerializeField] private CameraEffect shakeEffect;
+        [SerializeField] private ContinuousShakeEffect musicShakeEffect;              // jukebox
+        [SerializeField] private MusicShakeProfile[] musicProfiles;
 
         void OnEnable()
         {
             // Subscribe — start listening for damage announcements.
+            Debug.Log("CameraEffectManager subscribed");
             CameraEvents.OnPlayerDamaged += HandleDamage;
+            CameraEvents.OnMusicStarted += HandleMusicStarted;
+            CameraEvents.OnMusicStopped += HandleMusicStopped;
         }
 
         void OnDisable()
         {
             // Unsubscribe — stop listening when this object is off.
             CameraEvents.OnPlayerDamaged -= HandleDamage;
+            CameraEvents.OnMusicStarted -= HandleMusicStarted;
+            CameraEvents.OnMusicStopped -= HandleMusicStopped;
         }
 
         // Called automatically when OnPlayerDamaged fires.
@@ -27,10 +35,31 @@ namespace Inheritance
         void HandleDamage(float amount)
         {
             if (shakeEffect != null) {
-                Debug.Log("CameraEffectManager: Player took " + amount + " damage. Shaking camera.");
                 shakeEffect.Play(amount * 0.05f);
-        }
+            }
+
+
     }
+        void HandleMusicStarted(string genreName)
+        {
+            Debug.Log("Manager received genre: " + genreName);
+            if (musicShakeEffect == null)
+                return;
+
+            foreach ( MusicShakeProfile p in musicProfiles)
+            {
+                if (p.genreName == genreName)
+                {
+                    musicShakeEffect.SetTarget(p.amplitude, p.frequency);
+                    return;
+                }
+            }
+            Debug.LogWarning("CameraEffectManager: No shake profile for genre " + genreName);
+        }
+        void HandleMusicStopped()
+        {
+            if (musicShakeEffect != null) musicShakeEffect.Stop();
+        }
 
     }
 }
