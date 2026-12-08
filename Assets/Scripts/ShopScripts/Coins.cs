@@ -6,34 +6,42 @@ public class Coins : MonoBehaviour
     [SerializeField] private Wallet wallet;
     [SerializeField] private TMP_Text coinBalanceText;
 
+    [SerializeField] private TMP_InputField numberInputField;
+
+    [SerializeField] private TMP_Text uiText;
+
     private int coinBalance = 0;
 
-    public void HandleExchangeButtonClick(int buttonID)
+    public void ReadIntegerInput()
     {
-        int amount = buttonID switch
+        if (int.TryParse(numberInputField.text, out int amount))
         {
-            0 => 1,   //$1 button
-            1 => 2,   //$2 button
-            2 => 5,   //$5 button
-            _ => 0
-        };
+            if (amount <= 0)
+            {
+                Debug.LogWarning("Enter an amount greater than 0.");
+                return;
+            }
 
-        if (amount == 0)
-        {
-            Debug.LogWarning("Unrecognized button ID: " + buttonID);
-            return;
-        }
+            Debug.Log("Valid integer entered: " + amount);
 
-        if (wallet.SpendMoney(amount))
-        {
-            coinBalance += amount;
-            UpdateCoinUI();
+            if (wallet.SpendMoney(amount))
+            {
+                coinBalance += amount;
+                UpdateCoinUI();
 
-            Debug.Log("$" + amount + " exchanged for " + amount + " coins.");
+                numberInputField.text = "";
+
+                uiText.text = "$" + amount + " exchanged for " + amount + " coins.";
+            }
+            else
+            {
+                uiText.text = "Not enough credits!";    
+                return;
+            }
         }
         else
         {
-            Debug.Log("Not enough money to exchange!");
+            Debug.LogWarning("Field was empty or contained an invalid number.");
         }
     }
 

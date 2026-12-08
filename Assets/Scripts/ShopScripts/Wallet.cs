@@ -1,16 +1,12 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
 
 public class Wallet : MonoBehaviour
 {
-    [SerializeField] private Button wallet;
-
     private int balance = 200;
 
     [SerializeField] private TMP_Text totalBalance;
-
-    [SerializeField] private GameObject walletContent; 
+    [SerializeField] private GameObject walletContent;
 
     private void Start()
     {
@@ -18,24 +14,18 @@ public class Wallet : MonoBehaviour
         walletContent.SetActive(false);
     }
 
-
     public bool CanAfford(int price)
     {
         return balance >= price;
     }
 
-    public void OpenWallet()
+    public void ToggleWallet()
     {
-        Debug.Log("Wallet is displayed");
-        walletContent.SetActive (true);
+        bool isOpen = walletContent.activeSelf;
 
-    }
+        walletContent.SetActive(!isOpen);
 
-    public void CloseWallet()
-    {
-        Debug.Log("Wallet is displayed");
-        walletContent.SetActive(false);
-
+        Debug.Log(isOpen ? "Wallet closed" : "Wallet opened");
     }
 
     public bool SpendMoney(int amount)
@@ -47,31 +37,22 @@ public class Wallet : MonoBehaviour
         }
 
         balance -= amount;
-
         UpdateBalanceUI();
 
         Debug.Log("Money spent. Balance: " + balance);
-
         return true;
     }
-
 
     public void EarnMoney(int amount)
     {
         balance += amount;
-
         UpdateBalanceUI();
 
         Debug.Log("Money earned. Balance: " + balance);
     }
-
 
     private void UpdateBalanceUI()
     {
         totalBalance.text = balance.ToString();
     }
 }
-
-
-
-

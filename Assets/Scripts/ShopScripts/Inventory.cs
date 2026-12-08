@@ -2,15 +2,17 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class Inventory : MonoBehaviour
-{
+{                                                       
     [SerializeField] private int capacity = 8;
 
-    private List<int> itemIDs = new List<int>();
+    private Dictionary<int, int> itemQuantities = new Dictionary<int, int>();
+
+    private int currentItemCount = 0;
 
 
     public bool IsFull()
     {
-        return itemIDs.Count >= capacity;
+        return currentItemCount >= capacity;
     }
 
 
@@ -22,17 +24,25 @@ public class Inventory : MonoBehaviour
             return false;
         }
 
-        itemIDs.Add(itemID);
+        if (itemQuantities.ContainsKey(itemID))
+        {
+            itemQuantities[itemID]++;
+        }
+        else
+        {
+            itemQuantities.Add(itemID, 1);
+        }
 
-        Debug.Log("Item added to inventory. ID: " + itemID);
+        currentItemCount++;
 
+        Debug.Log("Item added. ID: " + itemID + " | Quantity: " + itemQuantities[itemID]);
         return true;
     }
 
 
     public bool HasItem(int itemID)
     {
-        return itemIDs.Contains(itemID);
+        return itemQuantities.ContainsKey(itemID) && itemQuantities[itemID] > 0;
     }
 
 
@@ -44,10 +54,29 @@ public class Inventory : MonoBehaviour
             return false;
         }
 
-        itemIDs.Remove(itemID);
+        
+        itemQuantities[itemID]--;
 
-        Debug.Log("Item removed from inventory. ID: " + itemID);
+        currentItemCount--;
+
+        Debug.Log("One item removed. ID: " + itemID + " | Quantity remaining: " + itemQuantities[itemID]);
+
+        if (itemQuantities[itemID] <= 0)
+        {
+            itemQuantities.Remove(itemID);
+        }
 
         return true;
+    }
+
+
+    public int GetQuantity(int itemID)
+    {
+        if (itemQuantities.ContainsKey(itemID))
+        {
+            return itemQuantities[itemID];
+        }
+
+        return 0;
     }
 }

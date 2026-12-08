@@ -6,7 +6,7 @@ public class Cashier : MonoBehaviour
 {
     [Header("Cashier Prompt")]
     [SerializeField] private Image cashierPrompt;
-    [SerializeField] private float displayDuration = 1f;
+    [SerializeField] private float displayDuration = 0.5f;
 
     [Header("Response Menu")]
     [SerializeField] private GameObject respondMenu;
