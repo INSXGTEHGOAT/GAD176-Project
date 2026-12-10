@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class ItemData : MonoBehaviour //Basically for item selection and displaying the item details in the UI
+public class ItemData : MonoBehaviour //basically for item selection and displaying the item details in the UI
 {
     [SerializeField] private Item[] items;
 

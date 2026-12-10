@@ -9,7 +9,7 @@ public class Item : MonoBehaviour
     [SerializeField] protected string itemDescription;
     [SerializeField] protected bool canBeSold;
 
-    public int GetItemID()
+    public int GetItemID() //returns the unique [ID, name, buy price, return pricwe, description, etc.] of the item
     {
         return itemID;
     }
@@ -18,6 +18,7 @@ public class Item : MonoBehaviour
     {
         return itemName;
     }
+
 
     public int GetBuyPrice()
     {
@@ -43,5 +44,4 @@ public class Item : MonoBehaviour
     {
         return "No special use.";
     }
-
 }
