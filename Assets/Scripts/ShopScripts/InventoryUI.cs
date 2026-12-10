@@ -7,9 +7,12 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private TMP_Text[] quantityTexts;
 
 
-    public void UpdateItemQuantity(int itemID, int quantity) //ui informing the player of quantity and 
-    {                                                               //showing them the item in inventory
-        if (itemID < 0 || itemID >= itemObjects.Length)
+    //----------------------- shows, hides, and updates the quantity display of an inventory item
+    public void UpdateItemQuantity(int itemID, int quantity)
+    {
+        if (itemID < 0 ||
+            itemID >= itemObjects.Length ||
+            itemID >= quantityTexts.Length)
         {
             Debug.LogWarning("Invalid item ID: " + itemID);
             return;
@@ -18,13 +21,11 @@ public class InventoryUI : MonoBehaviour
         if (quantity > 0)
         {
             itemObjects[itemID].SetActive(true);
-
             quantityTexts[itemID].text = "x" + quantity;
         }
         else
         {
             itemObjects[itemID].SetActive(false);
-
             quantityTexts[itemID].text = "";
         }
     }

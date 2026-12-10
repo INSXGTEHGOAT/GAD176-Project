@@ -1,11 +1,9 @@
 using UnityEngine;
 
-
 public class Exchange : MonoBehaviour
 {
-    [SerializeField] private GameObject exchangePanel;
-    [SerializeField] private Cashier cashier;
-
+    [SerializeField] private GameObject exchangePanel; 
+                                                                //opening and closing exchange panel
 
     private void Start()
     {
@@ -15,16 +13,12 @@ public class Exchange : MonoBehaviour
     public void OpenExchangeUI()
     {
         exchangePanel.SetActive(true);
-        Debug.Log("Exchange Panel opened.");
-
-        cashier.CloseRespondMenuPanel();
+        Debug.Log("Exchange panel opened.");
     }
 
     public void CloseExchangeUI()
     {
         exchangePanel.SetActive(false);
-        Debug.Log("Exchange Panel closed.");
-
-        cashier.RespondMenuPanel();
+        Debug.Log("Exchange panel closed.");
     }
 }

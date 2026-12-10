@@ -1,124 +1,151 @@
 using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
 
 public class Cashier : MonoBehaviour
 {
     [Header("Cashier Prompt")]
-    [SerializeField] private Image cashierPrompt;
-    [SerializeField] private float displayDuration = 0.5f;
+    [SerializeField] private GameObject cashierPrompt;
+    [SerializeField] private float displayDuration = 3f;
 
     [Header("Response Menu")]
     [SerializeField] private GameObject respondMenu;
-    [SerializeField] private Button exchangeButton;
-    [SerializeField] private Button shopPanelButton;
 
-    private bool isPlayerInTriggerZone = false;
-    private Coroutine hideCoroutine;
-
+    [Header("Panels")]
     [SerializeField] private OpenShop openShop;
-
     [SerializeField] private Exchange exchange;
 
-    public void RespondMenuPanel() 
-    {
-        respondMenu.SetActive(true);
-    }
+    [SerializeField] private MonoBehaviour playerMovement;
 
-    public void CloseRespondMenuPanel() 
+    private bool isPlayerInTriggerZone = false;
+    private bool interactionActive = false;
+    private bool interactionEnded = false;
+
+    private Coroutine promptCoroutine;
+
+
+    private void Start()
     {
+        cashierPrompt.SetActive(false);
         respondMenu.SetActive(false);
     }
 
-    private void Awake()
+    private void OnTriggerEnter(Collider other) //starts the cashier interaction when the player enters the trigger
     {
-        cashierPrompt.gameObject.SetActive(false);
-        respondMenu.SetActive(false);
+        if (!other.CompareTag("Player"))
+            return;
+
+        isPlayerInTriggerZone = true;
+
+        if (interactionActive || interactionEnded)
+            return;
+
+        StartInteraction();
     }
 
-
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerExit(Collider other) //ends and resets the interaction when the player leaves the trigger
     {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerInTriggerZone = true;
+        if (!other.CompareTag("Player"))
+            return;
 
-            Debug.Log("The Player entered the cashier zone.");
+        isPlayerInTriggerZone = false;
 
-            CashierWelcomeMessage();
-        }
+        EndInteraction();
+        interactionEnded = false;
     }
 
-
-    private void OnTriggerExit(Collider other)
+    private void StartInteraction() //begins the interaction loop and temporarily disables player movement
     {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerInTriggerZone = false;
+        interactionActive = true;
 
-            Debug.Log("The Player left the cashier zone.");
-
-            if (hideCoroutine != null)
-            {
-                StopCoroutine(hideCoroutine);
-                hideCoroutine = null;
-            }
-
-            cashierPrompt.gameObject.SetActive(false);
-            respondMenu.SetActive(false);
-        }
-    }
-
-
-    private void CashierWelcomeMessage()
-    {
-        cashierPrompt.gameObject.SetActive(true);
         respondMenu.SetActive(false);
 
-        if (hideCoroutine != null)
+        openShop.CloseShopUI();
+        exchange.CloseExchangeUI();
+
+        cashierPrompt.SetActive(true);
+
+        if (promptCoroutine != null)
         {
-            StopCoroutine(hideCoroutine);
+            StopCoroutine(promptCoroutine);
         }
 
-        hideCoroutine = StartCoroutine(HidePromptAfterDelay());
+        promptCoroutine = StartCoroutine(ShowRespondMenuAfterPrompt());
+
+        playerMovement.enabled = false;
     }
 
-
-    private IEnumerator HidePromptAfterDelay()
+    private IEnumerator ShowRespondMenuAfterPrompt() //waits for the cashier prompt to finish before showing the response menu
     {
         yield return new WaitForSeconds(displayDuration);
 
-        cashierPrompt.gameObject.SetActive(false);
+        cashierPrompt.SetActive(false);
 
-        //only open the menu if the player is still there
-        if (isPlayerInTriggerZone)
+        if (interactionActive && isPlayerInTriggerZone)
         {
-            RespondMenuPanel();
+            respondMenu.SetActive(true);
         }
 
-        hideCoroutine = null;
+        promptCoroutine = null;
     }
 
-
-    public void OpenShop()
+    public void OpenShopPanel() //opens the shop from the cashier response menu
     {
-        if (!isPlayerInTriggerZone)
+        if (!interactionActive)
             return;
 
-        Debug.Log("Player chose to open the shop.");
+        respondMenu.SetActive(false);
+
+        exchange.CloseExchangeUI();
         openShop.OpenShopUI();
     }
 
-
-    public void ExchangeMoney()
+    
+    public void OpenExchangePanel() //opens the currency exchange from the cashier response menu
     {
-        if (!isPlayerInTriggerZone)
+        if (!interactionActive)
             return;
 
-        Debug.Log("Player chose to exchange money.");
+        respondMenu.SetActive(false);
+
+        openShop.CloseShopUI();
         exchange.OpenExchangeUI();
     }
+
+    
+    public void BackToRespondMenu() //returns from the shop or exchange panel to the cashier response menu
+    {
+        if (!interactionActive)
+            return;
+
+        openShop.CloseShopUI();
+        exchange.CloseExchangeUI();
+
+        respondMenu.SetActive(true);
+    }
+
+    public void LeaveInteraction() //leaves the cashier interaction and restores player movement
+    {
+        EndInteraction();
+        interactionEnded = true;
+
+        playerMovement.enabled = true;
+    }
+
+
+    private void EndInteraction() //closes all cashier UI and stops the active interaction
+    {
+        interactionActive = false;
+
+        if (promptCoroutine != null)
+        {
+            StopCoroutine(promptCoroutine);
+            promptCoroutine = null;
+        }
+
+        cashierPrompt.SetActive(false);
+        respondMenu.SetActive(false);
+
+        openShop.CloseShopUI();
+        exchange.CloseExchangeUI();
+    }
 }
-
-
-

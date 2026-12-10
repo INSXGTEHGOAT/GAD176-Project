@@ -2,21 +2,21 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class Inventory : MonoBehaviour
-{                                                       
-    [SerializeField] private int capacity = 8;
+{
+    [SerializeField] private int capacity = 6;
 
     private Dictionary<int, int> itemQuantities = new Dictionary<int, int>();
 
     private int currentItemCount = 0;
 
 
-    public bool IsFull()
+    
+    public bool IsFull() //checking whether inventory's full
     {
         return currentItemCount >= capacity;
     }
 
-
-    public bool AddItem(int itemID)
+    public bool AddItem(int itemID) //adding one copy of an item and increasing its quantity
     {
         if (IsFull())
         {
@@ -35,18 +35,19 @@ public class Inventory : MonoBehaviour
 
         currentItemCount++;
 
-        Debug.Log("Item added. ID: " + itemID + " | Quantity: " + itemQuantities[itemID]);
+        Debug.Log("Item added. ID: " + itemID +
+                  " | Quantity: " + itemQuantities[itemID]);
+
         return true;
     }
 
-
-    public bool HasItem(int itemID)
+    public bool HasItem(int itemID) //checking whether player owns at least one copy of an item
     {
-        return itemQuantities.ContainsKey(itemID) && itemQuantities[itemID] > 0;
+        return itemQuantities.ContainsKey(itemID)
+            && itemQuantities[itemID] > 0;
     }
 
-
-    public bool RemoveItem(int itemID)
+    public bool RemoveItem(int itemID) //removes one copy of an item from the inventory
     {
         if (!HasItem(itemID))
         {
@@ -54,12 +55,11 @@ public class Inventory : MonoBehaviour
             return false;
         }
 
-        
         itemQuantities[itemID]--;
-
         currentItemCount--;
 
-        Debug.Log("One item removed. ID: " + itemID + " | Quantity remaining: " + itemQuantities[itemID]);
+        Debug.Log("One item removed. ID: " + itemID +
+                  " | Quantity remaining: " + itemQuantities[itemID]);
 
         if (itemQuantities[itemID] <= 0)
         {
@@ -69,12 +69,11 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
-
-    public int GetQuantity(int itemID)
+    public int GetQuantity(int itemID) //returns the number of copies currently owned
     {
-        if (itemQuantities.ContainsKey(itemID))
+        if (itemQuantities.TryGetValue(itemID, out int quantity))
         {
-            return itemQuantities[itemID];
+            return quantity;
         }
 
         return 0;

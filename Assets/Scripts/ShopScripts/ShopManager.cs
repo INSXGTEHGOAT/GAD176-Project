@@ -32,7 +32,6 @@ public class ShopManager : MonoBehaviour
 
 
     // ------------------------------------------------------------methods to buy and sell items
-    
 
     public void BuySelectedItem()
     {
@@ -45,20 +44,17 @@ public class ShopManager : MonoBehaviour
         int itemID = itemData.GetSelectedItemID();
         int price = itemData.GetSelectedItemPrice();
 
-
         if (inventory.IsFull())
         {
             uiUpdateText.text = "Inventory is full!";
             return;
         }
 
-
         if (!wallet.CanAfford(price))
         {
             uiUpdateText.text = "Not enough credits!";
             return;
         }
-
 
         if (inventory.AddItem(itemID))
         {
@@ -86,13 +82,11 @@ public class ShopManager : MonoBehaviour
 
         int itemID = itemData.GetSelectedItemID();
 
-
         if (!itemData.CanSelectedItemBeSold())
         {
             uiUpdateText.text = "This item can't be sold!";
             return;
         }
-
 
         if (!inventory.HasItem(itemID))
         {
@@ -100,21 +94,15 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-
         if (inventory.RemoveItem(itemID))
         {
-            int returnPrice =
-                itemData.GetSelectedItemReturnPrice();
+            int returnPrice = itemData.GetSelectedItemReturnPrice();
 
             wallet.EarnMoney(returnPrice);
 
-            int quantity =
-                inventory.GetQuantity(itemID);
+            int quantity = inventory.GetQuantity(itemID);
 
-            inventoryUI.UpdateItemQuantity(
-                itemID,
-                quantity
-            );
+            inventoryUI.UpdateItemQuantity(itemID, quantity);
 
             uiUpdateText.text =
                 itemData.GetSelectedItemName() +

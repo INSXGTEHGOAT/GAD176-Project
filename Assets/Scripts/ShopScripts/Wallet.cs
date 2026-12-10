@@ -2,7 +2,7 @@ using UnityEngine;
 using TMPro;
 
 public class Wallet : MonoBehaviour
-{
+{                                            
     private int balance = 200;
 
     [SerializeField] private TMP_Text totalBalance;
@@ -14,12 +14,12 @@ public class Wallet : MonoBehaviour
         walletContent.SetActive(false);
     }
 
-    public bool CanAfford(int price)
+    public bool CanAfford(int price) //checks whether the player has enough credits for a transaction
     {
         return balance >= price;
     }
 
-    public void ToggleWallet()
+    public void ToggleWallet() //opens/closes the wallet content
     {
         bool isOpen = walletContent.activeSelf;
 
@@ -28,7 +28,7 @@ public class Wallet : MonoBehaviour
         Debug.Log(isOpen ? "Wallet closed" : "Wallet opened");
     }
 
-    public bool SpendMoney(int amount)
+    public bool SpendMoney(int amount) //to subtract credits from the player's balance
     {
         if (!CanAfford(amount))
         {
@@ -43,7 +43,7 @@ public class Wallet : MonoBehaviour
         return true;
     }
 
-    public void EarnMoney(int amount)
+    public void EarnMoney(int amount) //adds credits to the player's balance
     {
         balance += amount;
         UpdateBalanceUI();

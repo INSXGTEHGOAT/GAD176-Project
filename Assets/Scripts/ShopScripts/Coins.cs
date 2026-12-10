@@ -5,48 +5,62 @@ public class Coins : MonoBehaviour
 {
     [SerializeField] private Wallet wallet;
     [SerializeField] private TMP_Text coinBalanceText;
-
     [SerializeField] private TMP_InputField numberInputField;
-
     [SerializeField] private TMP_Text uiText;
 
     private int coinBalance = 0;
 
-    public void ReadIntegerInput()
+    private void Start()
     {
-        if (int.TryParse(numberInputField.text, out int amount))
-        {
-            if (amount <= 0)
-            {
-                Debug.LogWarning("Enter an amount greater than 0.");
-                return;
-            }
-
-            Debug.Log("Valid integer entered: " + amount);
-
-            if (wallet.SpendMoney(amount))
-            {
-                coinBalance += amount;
-                UpdateCoinUI();
-
-                numberInputField.text = "";
-
-                uiText.text = "$" + amount + " exchanged for " + amount + " coins.";
-            }
-            else
-            {
-                uiText.text = "Not enough credits!";    
-                return;
-            }
-        }
-        else
-        {
-            Debug.LogWarning("Field was empty or contained an invalid number.");
-        }
+        UpdateCoinUI();
+        numberInputField.onValidateInput += ValidateNumberInput;
     }
 
-    private void UpdateCoinUI()
+    private char ValidateNumberInput(string text, int charIndex, char addedChar) //rejects any character that is not a digit
+    {
+        return char.IsDigit(addedChar) ? addedChar : '\0';
+    }
+
+    public void ReadIntegerInput() //exchanges the entered amount of credits for the same amount of coins
+    {
+        if (!int.TryParse(numberInputField.text, out int amount))
+            return;
+
+        if (amount <= 0)
+        {
+            uiText.text = "Enter an amount greater than 0.";
+            return;
+        }
+
+        if (!wallet.SpendMoney(amount))
+        {
+            uiText.text = "Not enough credits!";
+            return;
+        }
+
+        coinBalance += amount;
+
+        UpdateCoinUI();
+
+        numberInputField.text = "";
+
+        uiText.text =
+            "$" + amount +
+            " exchanged for " +
+            amount + " coins.";
+    }
+
+    
+    private void UpdateCoinUI() //updates coin balance UI
     {
         coinBalanceText.text = coinBalance.ToString();
+    }
+    
+    private void OnDestroy() //removes input validation listener when this component is destroyed
+    {
+        if (numberInputField != null)
+        {
+            numberInputField.onValidateInput -= ValidateNumberInput;
+        }
     }
 }
