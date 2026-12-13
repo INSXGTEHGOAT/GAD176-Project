@@ -48,6 +48,15 @@ namespace JukeBox
         {
             if (other.CompareTag("Player"))
             {
+                if (coinCost == 1)
+                {
+                    coinCostText.text = "Press E to insert " + coinCost + " coin";
+                }
+                else
+                {
+                    coinCostText.text = "Press E to insert " + coinCost + " coins";
+                }
+
                 playerInRange = true;
                 coinCostText.gameObject.SetActive(true);
 
