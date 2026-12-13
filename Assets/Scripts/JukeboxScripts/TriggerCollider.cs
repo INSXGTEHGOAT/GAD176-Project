@@ -9,30 +9,28 @@ namespace JukeBox
         [SerializeField] private Coins Coins;
         [SerializeField] private int coinCost = 1;
         [SerializeField] private TMP_Text coinCostText;
-
+        private bool playerInRange = false;
 
         private void Start()
         {
-            if (coinCost==1)
+            if (coinCost == 1)
             {
-                coinCostText.text = ("Press E to insert " + coinCost + " coin");
+                coinCostText.text = "Press E to insert " + coinCost + " coin";
             }
             else
             {
-                coinCostText.text = ("Press E to insert " + coinCost + " coins");
+                coinCostText.text = "Press E to insert " + coinCost + " coins";
             }
+
             coinCostText.gameObject.SetActive(false);
         }
-        private void OnTriggerEnter(Collider other)
+
+        private void Update()
         {
-            coinCostText.gameObject.SetActive(true);
-            Debug.Log("Player entered the Jukebox box");
-        }
-        private void OnTriggerStay(Collider other)
-        {
-            if (Input.GetKeyDown(KeyCode.E))
+            if (playerInRange && Input.GetKeyDown(KeyCode.E))
             {
                 Debug.Log("Player pressed E");
+
                 if (Coins.SpendCoins(coinCost))
                 {
                     Debug.Log("Coin inserted");
@@ -45,11 +43,26 @@ namespace JukeBox
                 }
             }
         }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player"))
+            {
+                playerInRange = true;
+                coinCostText.gameObject.SetActive(true);
+
+                Debug.Log("Player entered the Jukebox box");
+            }
+        }
+
         private void OnTriggerExit(Collider other)
         {
             if (other.CompareTag("Player"))
             {
+                playerInRange = false;
+
                 Debug.Log("Player exited the Jukebox box");
+
                 userInterface.CloseInterface();
                 coinCostText.gameObject.SetActive(false);
             }
