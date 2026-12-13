@@ -8,7 +8,6 @@ namespace JukeBox
     /// <summary>
     /// Controls the jukebox, playback queue and song playback.
     /// </summary>
-    [RequireComponent(typeof(AudioSource))]
     public class JukeboxManager : MonoBehaviour, IJukeboxManager
     {
         public static JukeboxManager Instance { get; private set; }
