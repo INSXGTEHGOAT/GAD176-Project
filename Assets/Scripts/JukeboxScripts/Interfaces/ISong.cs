@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AudioManagement
+namespace JukeBox
 {
     public interface ISong
     {

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace AudioManagement
+namespace JukeBox
 {
     public interface IMusicGenre
     {

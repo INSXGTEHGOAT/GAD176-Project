@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-namespace AudioManagement
+namespace JukeBox
 {
     /// <summary>
     /// Stores information about an individual song.
@@ -27,4 +27,5 @@ namespace AudioManagement
             GenreName = genreName;
         }
     }
-}
+} 
+

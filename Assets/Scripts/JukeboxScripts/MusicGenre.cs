@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AudioManagement
+namespace JukeBox
 {
     /// <summary>
     /// Stores a genre and its collection of songs.

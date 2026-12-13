@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace AudioManagement
+namespace JukeBox
 {
     public interface IJukeboxManager
     {

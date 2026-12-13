@@ -1,4 +1,4 @@
-namespace AudioManagement
+namespace JukeBox
 {
     public interface IAudioSettings
     {
