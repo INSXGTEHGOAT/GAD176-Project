@@ -63,4 +63,22 @@ public class Coins : MonoBehaviour
             numberInputField.onValidateInput -= ValidateNumberInput;
         }
     }
+    public bool SpendCoins(int amount) //to subtract credits from the player's balance
+    {
+        if (!CanAffordCoins(amount))
+        {
+            Debug.Log("Not enough money!");
+            return false;
+        }
+
+        coinBalance -= amount;
+        UpdateCoinUI();
+
+        Debug.Log("Coins spent. Balance: " + coinBalance);
+        return true;
+    }
+    public bool CanAffordCoins(int price) //checks whether the player has enough credits for a transaction
+    {
+        return coinBalance >= price;
+    }
 }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace JukeBox
@@ -5,20 +6,52 @@ namespace JukeBox
     public class TriggerCollider : MonoBehaviour
     {
         [SerializeField] private UserInterface userInterface;
+        [SerializeField] private Coins Coins;
+        [SerializeField] private int coinCost = 1;
+        [SerializeField] private TMP_Text coinCostText;
+
+
+        private void Start()
+        {
+            if (coinCost==1)
+            {
+                coinCostText.text = ("Press E to insert " + coinCost + " coin");
+            }
+            else
+            {
+                coinCostText.text = ("Press E to insert " + coinCost + " coins");
+            }
+            coinCostText.gameObject.SetActive(false);
+        }
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player"))
+            coinCostText.gameObject.SetActive(true);
+            Debug.Log("Player entered the Jukebox box");
+        }
+        private void OnTriggerStay(Collider other)
+        {
+            if (Input.GetKeyDown(KeyCode.E))
             {
-                Debug.Log("Player entered the box");
-                userInterface.OpenInterFace();
+                Debug.Log("Player pressed E");
+                if (Coins.SpendCoins(coinCost))
+                {
+                    Debug.Log("Coin inserted");
+                    userInterface.OpenInterface();
+                }
+                else
+                {
+                    coinCostText.text = "Not enough credits to insert a coin";
+                    Debug.Log("Not enough credits to insert a coin");
+                }
             }
         }
         private void OnTriggerExit(Collider other)
         {
             if (other.CompareTag("Player"))
             {
-                Debug.Log("Player exited the box");
-                userInterface.CloseInterFace();
+                Debug.Log("Player exited the Jukebox box");
+                userInterface.CloseInterface();
+                coinCostText.gameObject.SetActive(false);
             }
         }
     }

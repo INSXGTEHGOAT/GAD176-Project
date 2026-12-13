@@ -122,13 +122,13 @@ namespace JukeBox
         {
             JukeboxManager.Instance.SetLoopGenre(isOn);
         }
-        public void OpenInterFace()
+        public void OpenInterface()
         {
             if (controlsPanel != null)
                 controlsPanel.SetActive(true);
         }
 
-        public void CloseInterFace()
+        public void CloseInterface()
         {
             if (controlsPanel != null)
                 controlsPanel.SetActive(false);
