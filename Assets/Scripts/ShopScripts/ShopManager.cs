@@ -1,5 +1,6 @@
-using UnityEngine;
+using Inheritance;
 using TMPro;
+using UnityEngine;
 
 public class ShopManager : MonoBehaviour
 {
@@ -19,8 +20,8 @@ public class ShopManager : MonoBehaviour
 
     public void ShowShopItems()
     {
-        inventoryItems.SetActive(false);
         shopItems.SetActive(true);
+        inventoryItems.SetActive(false);
     }
 
 

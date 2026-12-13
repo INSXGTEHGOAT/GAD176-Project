@@ -12,6 +12,25 @@ namespace Inheritance
         public static event Action<float> OnPlayerDamaged;
         public static event Action<string> OnMusicStarted;   // genre name
         public static event Action OnMusicStopped;
+        public static event Action<bool> OnShopkeeperFocus;   // true = zoom in, false = zoom out
+        public static event Action<bool> OnShopPanelToggled;  // true = opened, false = closed
+
+        public static void AnnounceShopkeeperFocus(bool focus)
+        {
+            if (OnShopkeeperFocus != null)
+            {
+                OnShopkeeperFocus.Invoke(focus);
+            }
+        }
+
+        public static void AnnounceShopPanelToggled(bool isOpen)
+        {
+            if (OnShopPanelToggled != null)
+            {
+                OnShopPanelToggled.Invoke(isOpen);
+            }
+        }
+
 
         public void AnnounceDamage(float amount)
         {
