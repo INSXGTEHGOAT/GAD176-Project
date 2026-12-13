@@ -215,11 +215,13 @@ namespace AudioManagement
             {
                 audioSource.UnPause();
                 isPaused = false;
+                Inheritance.CameraEvents.AnnounceMusicStarted(currentGenre.Name);        // shake starts again
             }
             else if (audioSource.isPlaying)
             {
                 audioSource.Pause();
                 isPaused = true;
+                Inheritance.CameraEvents.AnnounceMusicStopped();
             }
         }
 
