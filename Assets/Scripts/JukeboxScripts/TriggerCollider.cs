@@ -30,17 +30,20 @@ namespace JukeBox
             if (playerInRange && Input.GetKeyDown(KeyCode.E))
             {
                 Debug.Log("Player pressed E");
-
-                if (Coins.SpendCoins(coinCost))
+                if (userInterface.isActiveAndEnabled)
                 {
-                    Debug.Log("Coin inserted");
-                    userInterface.OpenInterface();
+                    if (Coins.SpendCoins(coinCost))
+                    {
+                        Debug.Log("Coin inserted");
+                        userInterface.OpenInterface();
+                    }
+                    else
+                    {
+                        coinCostText.text = "Not enough credits to insert a coin";
+                        Debug.Log("Not enough credits to insert a coin");
+                    }
                 }
-                else
-                {
-                    coinCostText.text = "Not enough credits to insert a coin";
-                    Debug.Log("Not enough credits to insert a coin");
-                }
+                
             }
         }
 
