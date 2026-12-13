@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AudioManagement
+namespace JukeBox
 {
     /// <summary>
     /// Controls the jukebox, playback queue and song playback.

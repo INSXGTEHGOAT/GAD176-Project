@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
-using AudioManagement;
 
+namespace JukeBox
 public class AudioSettings : MonoBehaviour, IAudioSettings
 {
     private const string VolumeKey = "Volume";

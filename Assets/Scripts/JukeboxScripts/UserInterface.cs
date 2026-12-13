@@ -3,14 +3,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace AudioManagement.UI
+namespace JukeBox 
 {
-    /// <summary>
-    /// Connects the jukebox controls to the user interface.
-    /// </summary>
     public class UserInterface : MonoBehaviour
     {
         [SerializeField] private JukeboxManager jukeboxManager;
+        [SerializeField] private GameObject controlsPanel;
 
         [Header("Controls")]
         [SerializeField] private TMP_Dropdown genreDropdown;
@@ -65,6 +63,9 @@ namespace AudioManagement.UI
 
             if (shuffleButton != null)
                 shuffleButton.onClick.AddListener(jukeboxManager.ShuffleGenreQueue);
+            
+            if (controlsPanel != null)
+                controlsPanel.SetActive(false);
         }
 
 
@@ -120,6 +121,17 @@ namespace AudioManagement.UI
         public void OnLoopGenreChanged(bool isOn)
         {
             JukeboxManager.Instance.SetLoopGenre(isOn);
+        }
+        public void OpenInterFace()
+        {
+            if (controlsPanel != null)
+                controlsPanel.SetActive(true);
+        }
+
+        public void CloseInterFace()
+        {
+            if (controlsPanel != null)
+                controlsPanel.SetActive(false);
         }
     }
 }
