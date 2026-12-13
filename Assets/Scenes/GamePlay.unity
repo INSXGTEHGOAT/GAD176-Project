@@ -191,8 +191,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inheritance.ShopkeeperInteraction
   promptText: {fileID: 692696205}
-  playerIsNear: 0
-  isZoomed: 0
 --- !u!114 &9060804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1411,9 +1409,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inheritance.ShopCameraController
   playerCamera: {fileID: 1745500568}
   firstPersonCamera: {fileID: 1371329860}
-  follow: {fileID: 0}
-  normalDistance: 0
-  targetDistance: 0
 --- !u!4 &168998790
 Transform:
   m_ObjectHideFlags: 0
@@ -2372,7 +2367,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 835, y: 425}
+  m_AnchoredPosition: {x: 1142, y: 572}
   m_SizeDelta: {x: 601, y: 426}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &236995289
@@ -3627,9 +3622,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1517845230}
-        m_TargetAssemblyTypeName: Cashier, Assembly-CSharp
-        m_MethodName: OpenExchangePanel
+      - m_Target: {fileID: 622705817}
+        m_TargetAssemblyTypeName: Exchange, Assembly-CSharp
+        m_MethodName: OpenExchangeUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5482,10 +5477,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ac34b399b041634ca2b81da527a98f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coins
-  wallet: {fileID: 0}
-  coinBalanceText: {fileID: 0}
-  numberInputField: {fileID: 0}
-  uiText: {fileID: 0}
+  wallet: {fileID: 622705818}
+  coinBalanceText: {fileID: 1017308720}
+  numberInputField: {fileID: 1371325629}
+  uiText: {fileID: 141863876}
 --- !u!114 &622089295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6326,7 +6321,7 @@ GameObject:
   - component: {fileID: 692696207}
   - component: {fileID: 692696206}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: CoinInsertPrompt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7430,7 +7425,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UserInterface
   jukeboxManager: {fileID: 604415853}
-  controlsPanel: {fileID: 331603491}
+  controlsPanel: {fileID: 0}
   genreDropdown: {fileID: 2034114119}
   playButton: {fileID: 768793770}
   pauseButton: {fileID: 1095812550}
@@ -8754,9 +8749,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1517845230}
-        m_TargetAssemblyTypeName: Cashier, Assembly-CSharp
-        m_MethodName: BackToRespondMenu
+      - m_Target: {fileID: 622705817}
+        m_TargetAssemblyTypeName: Exchange, Assembly-CSharp
+        m_MethodName: CloseExchangeUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8887,7 +8882,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1517845230}
+      - m_Target: {fileID: 1517845237}
         m_TargetAssemblyTypeName: Cashier, Assembly-CSharp
         m_MethodName: LeaveInteraction
         m_Mode: 1
@@ -9546,15 +9541,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: f6d148d888ffbf54b9afe9936dfaec1f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.581
+      value: -4.09
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: f6d148d888ffbf54b9afe9936dfaec1f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.24
+      value: 1.48
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: f6d148d888ffbf54b9afe9936dfaec1f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.79
+      value: -2.29
       objectReference: {fileID: 0}
     - target: {fileID: 8944336655422409503, guid: f6d148d888ffbf54b9afe9936dfaec1f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10114,7 +10109,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerCollider
   userInterface: {fileID: 853177295}
-  CoinInput: {fileID: 0}
+  wallet: {fileID: 622705818}
+  coinCost: 1
+  coinCostText: {fileID: 692696206}
 --- !u!65 &1205404932
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10276,9 +10273,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1517845230}
-        m_TargetAssemblyTypeName: Cashier, Assembly-CSharp
-        m_MethodName: OpenShopPanel
+      - m_Target: {fileID: 622705823}
+        m_TargetAssemblyTypeName: OpenShop, Assembly-CSharp
+        m_MethodName: OpenShopUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11911,28 +11908,16 @@ PrefabInstance:
       addedObject: {fileID: 1517845231}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 11dadaeb4757c0e42b114a147b2392fb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1517845230}
+      addedObject: {fileID: 1517845235}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 11dadaeb4757c0e42b114a147b2392fb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1517845235}
+      addedObject: {fileID: 1517845237}
   m_SourcePrefab: {fileID: 100100000, guid: 11dadaeb4757c0e42b114a147b2392fb, type: 3}
 --- !u!1 &1517845229 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 11dadaeb4757c0e42b114a147b2392fb, type: 3}
   m_PrefabInstance: {fileID: 1517845228}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1517845230
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1517845229}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be207ef3d172ddf46a3983e60ae8304e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Cashier
 --- !u!65 &1517845231
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11999,8 +11984,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inheritance.ShopkeeperInteraction
   promptText: {fileID: 692696205}
-  playerIsNear: 0
-  isZoomed: 0
+--- !u!114 &1517845237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517845229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be207ef3d172ddf46a3983e60ae8304e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cashier
+  cashierPrompt: {fileID: 1111724579}
+  displayDuration: 3
+  respondMenu: {fileID: 1978472761}
+  openShop: {fileID: 622705823}
+  exchange: {fileID: 622705817}
+  playerMovement: {fileID: 1816707186}
 --- !u!1 &1519929901
 GameObject:
   m_ObjectHideFlags: 0
@@ -12084,9 +12085,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1517845230}
-        m_TargetAssemblyTypeName: Cashier, Assembly-CSharp
-        m_MethodName: BackToRespondMenu
+      - m_Target: {fileID: 622705823}
+        m_TargetAssemblyTypeName: OpenShop, Assembly-CSharp
+        m_MethodName: CloseShopUI
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -14462,7 +14463,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -351, y: 280}
+  m_AnchoredPosition: {x: -729, y: 280}
   m_SizeDelta: {x: -1478.2, y: -710.45}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1978472763
@@ -14545,7 +14546,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 375, y: 177}
+  m_AnchoredPosition: {x: 553, y: 244}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1995674601

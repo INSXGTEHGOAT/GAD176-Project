@@ -1,5 +1,3 @@
-using JukeBox;
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -8,32 +6,42 @@ namespace JukeBox
     public class TriggerCollider : MonoBehaviour
     {
         [SerializeField] private UserInterface userInterface;
-        [SerializeField] private GameObject CoinInput;
-        [SerializeField] private Wallet wallet;
+        [SerializeField] private Coins Coins;
         [SerializeField] private int coinCost = 1;
-        [SerializeField] private TMP_Text cointCostText;
+        [SerializeField] private TMP_Text coinCostText;
 
 
         private void Start()
         {
             if (coinCost==1)
             {
-                cointCostText.text = ("Press E to insert " + coinCost + " coin");
+                coinCostText.text = ("Press E to insert " + coinCost + " coin");
             }
             else
             {
-                cointCostText.text = ("Press E to insert " + coinCost + " coins");
+                coinCostText.text = ("Press E to insert " + coinCost + " coins");
             }
-            CoinInput.SetActive(false);
+            coinCostText.gameObject.SetActive(false);
         }
         private void OnTriggerEnter(Collider other)
         {
-            CoinInput.SetActive(true);
-            if(Input.GetKey(KeyCode.E))
+            coinCostText.gameObject.SetActive(true);
+            Debug.Log("Player entered the Jukebox box");
+        }
+        private void OnTriggerStay(Collider other)
+        {
+            if (Input.GetKeyDown(KeyCode.E))
             {
-                if (wallet.CanAfford(1))
+                Debug.Log("Player pressed E");
+                if (Coins.SpendCoins(coinCost))
                 {
-                    wallet.SpendMoney(1);
+                    Debug.Log("Coin inserted");
+                    userInterface.OpenInterface();
+                }
+                else
+                {
+                    coinCostText.text = "Not enough credits to insert a coin";
+                    Debug.Log("Not enough credits to insert a coin");
                 }
             }
         }
@@ -41,15 +49,10 @@ namespace JukeBox
         {
             if (other.CompareTag("Player"))
             {
-                Debug.Log("Player exited the box");
+                Debug.Log("Player exited the Jukebox box");
                 userInterface.CloseInterface();
-                CoinInput.SetActive(false);
+                coinCostText.gameObject.SetActive(false);
             }
         }
     }
 }
-/*if (other.CompareTag("Player"))
-{
-    Debug.Log("Player entered the box");
-    userInterface.OpenInterFace();
-}*/
