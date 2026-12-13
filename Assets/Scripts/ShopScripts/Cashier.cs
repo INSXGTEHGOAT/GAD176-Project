@@ -1,5 +1,6 @@
-using UnityEngine;
+using Inheritance;
 using System.Collections;
+using UnityEngine;
 
 public class Cashier : MonoBehaviour
 {
@@ -94,8 +95,10 @@ public class Cashier : MonoBehaviour
             return;
 
         respondMenu.SetActive(false);
+        CameraEvents.AnnounceShopPanelToggled(false);
 
         exchange.CloseExchangeUI();
+        CameraEvents.AnnounceShopPanelToggled(true);
         openShop.OpenShopUI();
     }
 
