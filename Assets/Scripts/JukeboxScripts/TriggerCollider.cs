@@ -9,7 +9,7 @@ namespace JukeBox
         [SerializeField] private Coins Coins;
         [SerializeField] private int coinCost = 1;
         [SerializeField] private TMP_Text coinCostText;
-        private bool playerInRange = false;
+ private bool playerInRange = false;
 
         private void Start()
         {
@@ -30,20 +30,17 @@ namespace JukeBox
             if (playerInRange && Input.GetKeyDown(KeyCode.E))
             {
                 Debug.Log("Player pressed E");
-                if (userInterface.isActiveAndEnabled)
+
+                if (Coins.SpendCoins(coinCost))
                 {
-                    if (Coins.SpendCoins(coinCost))
-                    {
-                        Debug.Log("Coin inserted");
-                        userInterface.OpenInterface();
-                    }
-                    else
-                    {
-                        coinCostText.text = "Not enough credits to insert a coin";
-                        Debug.Log("Not enough credits to insert a coin");
-                    }
+                    Debug.Log("Coin inserted");
+                    userInterface.OpenInterface();
                 }
-                
+                else
+                {
+                    coinCostText.text = "Not enough credits to insert a coin";
+                    Debug.Log("Not enough credits to insert a coin");
+                }
             }
         }
 
