@@ -39,11 +39,7 @@ namespace JukeBox
         public IReadOnlyList<IMusicGenre> AllGenres
         {
             get
-            {
-                return genres.ConvertAll(
-                    genre => (IMusicGenre)genre
-                );
-            }
+            {return genres.ConvertAll(genre => (IMusicGenre)genre);}
         }
 
         public ISong CurrentSong => currentSong;

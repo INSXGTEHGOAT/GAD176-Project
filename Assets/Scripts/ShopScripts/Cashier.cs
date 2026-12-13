@@ -1,6 +1,6 @@
 using Inheritance;
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class Cashier : MonoBehaviour
 {
@@ -102,7 +102,7 @@ public class Cashier : MonoBehaviour
         openShop.OpenShopUI();
     }
 
-    
+
     public void OpenExchangePanel() //opens the currency exchange from the cashier response menu
     {
         if (!interactionActive)
@@ -114,7 +114,7 @@ public class Cashier : MonoBehaviour
         exchange.OpenExchangeUI();
     }
 
-    
+
     public void BackToRespondMenu() //returns from the shop or exchange panel to the cashier response menu
     {
         if (!interactionActive)
