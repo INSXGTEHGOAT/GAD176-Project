@@ -15,7 +15,7 @@ public class Cashier : MonoBehaviour
     [SerializeField] private OpenShop openShop;
     [SerializeField] private Exchange exchange;
 
-    [SerializeField] private MonoBehaviour playerMovement;
+    [SerializeField] private Player playerMovement;
 
     private bool isPlayerInTriggerZone = false;
     private bool interactionActive = false;
