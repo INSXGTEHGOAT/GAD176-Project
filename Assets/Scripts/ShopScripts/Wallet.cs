@@ -32,7 +32,7 @@ public class Wallet : MonoBehaviour
     {
         if (!CanAfford(amount))
         {
-            Debug.Log("Not enough money!");
+            Debug.Log("Not enough credits!");
             return false;
         }
 

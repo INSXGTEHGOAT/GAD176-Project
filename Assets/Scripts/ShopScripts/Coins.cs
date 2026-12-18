@@ -67,7 +67,7 @@ public class Coins : MonoBehaviour
     {
         if (!CanAffordCoins(amount))
         {
-            Debug.Log("Not enough money!");
+            Debug.Log("Not enough credits!");
             return false;
         }
 
